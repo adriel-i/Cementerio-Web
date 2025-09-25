@@ -1,0 +1,123 @@
+Array
+(
+    [Contribuyente] => Array
+        (
+            [0] => Array
+                (
+                    [IdContribuyente] => 93468
+                    [Contribuyente] => MIÑO RODRIGO ANDRES
+                    [NroDni] => 36891482
+                    [Domicilio] => JOSE M.AMOR 1425
+                    [Telefono] => 
+                )
+
+            [1] => Array
+                (
+                    [IdContribuyente] => 55164
+                    [Contribuyente] => CABRERA JULIO EFRAIN
+                    [NroDni] => 36956596
+                    [Domicilio] => 
+                    [Telefono] => 3704204509
+                )
+
+        )
+
+    [Expediente] => Array
+        (
+            [0] => Array
+                (
+                    [IdExpForm] => 13
+                    [FecFallecido] => 02/03/2025
+                    [Letra] => C
+                    [Numero] => 0
+                    [Anio] => 2025
+                    [Expediente] => C-0-2025
+                    [FechaExpediente] => 16/04/2025
+                    [IdExpFormAnterior] => 0
+                )
+
+            [1] => Array
+                (
+                    [IdExpForm] => 13
+                    [FecFallecido] => 02/03/2025
+                    [Letra] => C
+                    [Numero] => 0
+                    [Anio] => 2025
+                    [Expediente] => C-0-2025
+                    [FechaExpediente] => 16/04/2025
+                    [IdExpFormAnterior] => 0
+                )
+
+        )
+
+    [LocalizacionInhumado] => Array
+        (
+            [0] => Array
+                (
+                    [IdLocInhumado] => 15
+                    [Ciudad] => Argentina
+                    [Provincia] => Formosa
+                    [Tumba] => 
+                    [Nicho] => 
+                    [Parcela] => PAR 25
+                    [Lado] => B
+                    [Fila] => 
+                    [Sector] => IZQUIERDO
+                    [Solar] => 
+                    [Nichera] => 
+                    [Panteon] => 
+                    [Libre] => 0
+                )
+
+            [1] => Array
+                (
+                    [IdLocInhumado] => 15
+                    [Ciudad] => Argentina
+                    [Provincia] => Formosa
+                    [Tumba] => 
+                    [Nicho] => 
+                    [Parcela] => PAR 25
+                    [Lado] => B
+                    [Fila] => 
+                    [Sector] => IZQUIERDO
+                    [Solar] => 
+                    [Nichera] => 
+                    [Panteon] => 
+                    [Libre] => 0
+                )
+
+        )
+
+    [Cementerio] => Array
+        (
+            [0] => Array
+                (
+                    [IdCementerio] => 3
+                    [Nombre] => Remanso de Paz           
+                )
+
+            [1] => Array
+                (
+                    [IdCementerio] => 3
+                    [Nombre] => Remanso de Paz           
+                )
+
+        )
+
+    [ContribuyenteExpForm] => Array
+        (
+            [0] => Array
+                (
+                    [IdConExpForm] => 4
+                    [IdTipoCon] => 1
+                )
+
+            [1] => Array
+                (
+                    [IdConExpForm] => 13
+                    [IdTipoCon] => 2
+                )
+
+        )
+
+)
