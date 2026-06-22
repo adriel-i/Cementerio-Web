@@ -27,18 +27,23 @@ $rutaUser = "../../js/usuarios/cargarUsuario.php";
 $rutaPsw = "../../js/usuarios/validarLogin.php";
 
 
-
 // *****************************************************************************************************
+
 $idExpediente = $_GET['idExpediente'];
 $objExp = Expediente::obtenerFechaPorId($idExpediente);
 $fechaExp = $objExp->getFecExp(); 
 
-$listLiq = Liquidacion::obtenerPorIdExpediente($idExpediente, $fechaExp->format('d-m-Y'));
+$fecha_exp_str =  $objExp->getFecExp();
+$fechaExpFormat = (!empty($fecha_exp_str) && $fecha_exp_str !== '0000-00-00')
+? (new DateTime($fecha_exp_str))->format('d/m/Y') : '';
+
+$listLiq = Liquidacion::obtenerPorIdExpediente($idExpediente, $fechaExpFormat);
 
 $rutaDestroy = "../usuarios/session_destroy.php";
 $rutaForm = "../../modules/usuarios/loguear_usuario.php?redir=../../modules/tratamiento_de_inhumados/form_inhumacion.php";
 $rutaUser = "../../js/usuarios/cargarUsuario.php";
 $rutaPsw = "../../js/usuarios/validarLogin.php";
+
 // *****************************************************************************************************
 
 
@@ -75,8 +80,10 @@ if (isset($_SESSION['usuario'])) {
 	<link rel="stylesheet" href="../../css/style.css">
 
 
+
 	<script src="../../js/generar_comprobante/functions.js" defer></script>
 
+	<link rel="icon" type="image/png" href="../../images/cementerio-logo.png">
 	<title>Expediente – <?php echo($idExpediente);?></title>
 	
 </head>

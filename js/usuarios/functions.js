@@ -1,4 +1,4 @@
-// btnLogin
+// ingresar
 
 $(document).ready(function() {
     // -> CARGAR USUARIO

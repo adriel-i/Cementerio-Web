@@ -10,7 +10,23 @@ if (isset($_SESSION['usuario'])) {
 }
 
 
-$proceso = $_POST['proceso'];
+$proceso ="";
+// 1. Verificar si 'proceso' está en $_POST (esto ocurre con la llamada AJAX)
+if (isset($_POST['proceso'])) {
+    $proceso = $_POST['proceso'];
+} 
+// 2. Si no está en $_POST, verificar si está en $_GET (esto ocurre con el envío directo del formulario HTML)
+elseif (isset($_GET['proceso'])) {
+    $proceso = $_GET['proceso'];
+}
+// 3. Si no está en ninguna parte, redirigir o manejar el error.
+else {
+    header("location: ../tratamiento_de_inhumados/form_inhumacion.php?error=1&msj=Error%20de%20procesamiento");
+    exit();
+}
+
+
+// $proceso = $_POST['proceso'];
 
 // :::INHUMADO
 if ($proceso == "INH") {

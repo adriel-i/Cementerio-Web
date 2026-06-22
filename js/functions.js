@@ -1,4 +1,4 @@
-// .btnVerUltExp
+// ingresar
 $(document).ready(function() {
 
     // - ° - ° - ° - ° - ° - ° - ° - ° - ° - ° - ° - ° - ° - ° - ° - ° - ° - ° - ° - ° - ° - ° - ° - ° - ° -
@@ -90,7 +90,7 @@ $(document).ready(function() {
         e.preventDefault();
         let botonId = $(this).attr('id');  
         // console.log(botonId);
-        cargarDatosInhumado(botonId);
+        // cargarDatosInhumado(botonId);
 
         Swal.fire({
             title: "Detalles de Expediente",
@@ -106,48 +106,48 @@ $(document).ready(function() {
                             <input type="number" id="confirmado" hidden></input>
 
                             <label class="form-label color-cyan">D.N.I. Ihumado N°: </label>
-                            <label class="form-label" id="lblDniInh" name="lblDniInh"> X </label>
+                            <label class="form-label" id="lblDniInh" name="lblDniInh">  </label>
                             <br>
                             <label class="form-label color-cyan">Apellido y Nombre: </label>
-                            <label class="form-label" id="lblApeYNomInh" name="lblApeYNomInh"> X </label>
+                            <label class="form-label" id="lblApeYNomInh" name="lblApeYNomInh">  </label>
                             <br>
                             <label class="form-label color-cyan">Fecha Fallecido: </label>
-                            <label class="form-label" id="lblFechaFal" name="lblFechaFal"> X </label>
+                            <label class="form-label" id="lblFechaFal" name="lblFechaFal">  </label>
                         </li>
                         <li class="list-group-item" style="text-align:left;">
                             <label class="form-label color-cyan">Ciudad: </label>
-                            <label class="form-label" id="lblCiudad" name="lblCiudad"> X </label>
+                            <label class="form-label" id="lblCiudad" name="lblCiudad">  </label>
                             <br>
                             <label class="form-label color-cyan">Provincia: </label>
-                            <label class="form-label" id="lblProvincia" name="lblProvincia"> X </label>
+                            <label class="form-label" id="lblProvincia" name="lblProvincia">  </label>
                             <br>
                             <label class="form-label color-cyan">Cementerio: </label>
-                            <label class="form-label" id="lblCementerio" name="lblCementerio"> X </label>
+                            <label class="form-label" id="lblCementerio" name="lblCementerio">  </label>
                             <br>
                             <label class="form-label color-cyan">Area de Sepultura: </label>
-                            <label class="form-label" id="lblAreaSep" name="lblAreaSep"> X </label>
+                            <label class="form-label" id="lblAreaSep" name="lblAreaSep">  </label>
                             <br>
                             <label class="form-label color-cyan">Distribución de Sepultura: </label>
-                            <label class="form-label" id="lblDisSep" name="lblDisSep"> X </label>
+                            <label class="form-label" id="lblDisSep" name="lblDisSep">  </label>
                             <br>
                             <label class="form-label color-cyan">Tipo de Sepultura: </label>
-                            <label class="form-label" id="lblTipoSep" name="lblTipoSep"> X </label>
+                            <label class="form-label" id="lblTipoSep" name="lblTipoSep">  </label>
                         </li>
                         <li class="list-group-item" style="text-align:left;">
                             <label class="form-label color-cyan">Condicion Encargado: </label>
-                            <label class="form-label" id="lblConEnc" name="lblConEnc"> X </label>
+                            <label class="form-label" id="lblConEnc" name="lblConEnc">  </label>
                             <br>
                             <label class="form-label color-cyan">D.N.I. N°: </label>
-                            <label class="form-label" id="lblDniEnc" name="lblDniEnc"> X </label>
+                            <label class="form-label" id="lblDniEnc" name="lblDniEnc">  </label>
                             <br>
                             <label class="form-label color-cyan">Apellido y Nombre: </label>
-                            <label class="form-label" id="lblApeYNomEnc" name="lblApeYNomEnc"> X </label>
+                            <label class="form-label" id="lblApeYNomEnc" name="lblApeYNomEnc">  </label>
                             <br>
                             <label class="form-label color-cyan">Telefono: </label>
-                            <label class="form-label" id="lblCelular" name="lblCelular"> X </label>
+                            <label class="form-label" id="lblCelular" name="lblCelular">  </label>
                             <br>
                             <label class="form-label color-cyan">Domicilio: </label>
-                            <label class="form-label" id="lblDomicilio" name="lblDomicilio"> X </label>
+                            <label class="form-label" id="lblDomicilio" name="lblDomicilio">  </label>
                         </li>
                     </ul>
                 </div>
@@ -156,6 +156,10 @@ $(document).ready(function() {
             focusConfirm: true,
             showConfirmButton: true,
             confirmButtonText: "Confirmar Expediente",
+            // Carga datos una vez que se abre
+            didOpen: () => {
+                cargarDatosInhumado(botonId);
+            },
             customClass: {
                 confirmButton: 'btn rounded-btn btn-primary',
                 cancelButton: 'rounded-btn'
@@ -165,10 +169,13 @@ $(document).ready(function() {
                 window.location.href = '../tratamiento_de_inhumados/procesar_confirmacion.php?idExpForm='+botonId;
             }
         });
+        // cargarDatosInhumado(botonId);
     });
-    
+
+
     // - ° - ° - ° - ° - ° - ° - ° - ° - ° - ° - ° - ° - ° - ° - ° - ° - ° - ° - ° - ° - ° - ° - ° - ° - ° -
     // - ° - ° - ° - ° - ° - ° - ° - ° - ° - ° - ° - ° - ° - ° - ° - ° - ° - ° - ° - ° - ° - ° - ° - ° - ° -
+
 
     //CLICK BAJA DE EXPEDIENTE 
     $(document).on('click', '.delete', function (e) {
@@ -197,8 +204,10 @@ $(document).ready(function() {
         });
     });
 
+
     // - ° - ° - ° - ° - ° - ° - ° - ° - ° - ° - ° - ° - ° - ° - ° - ° - ° - ° - ° - ° - ° - ° - ° - ° - ° -
     // - ° - ° - ° - ° - ° - ° - ° - ° - ° - ° - ° - ° - ° - ° - ° - ° - ° - ° - ° - ° - ° - ° - ° - ° - ° -
+
 
     // CLICK EDITAR
     $(document).on('click', '.btnEdit', function () {
@@ -208,8 +217,10 @@ $(document).ready(function() {
         window.location.href = ("../../modules/tratamiento_de_inhumados/modificar_inhumacion.php?idExpForm="+idExpediente);
     });
 
+
     // - ° - ° - ° - ° - ° - ° - ° - ° - ° - ° - ° - ° - ° - ° - ° - ° - ° - ° - ° - ° - ° - ° - ° - ° - ° -
     // - ° - ° - ° - ° - ° - ° - ° - ° - ° - ° - ° - ° - ° - ° - ° - ° - ° - ° - ° - ° - ° - ° - ° - ° - ° -
+
 
     // CLICK EN IMPRIMIR
     $(document).on('click', '.print', function (e) {
@@ -244,10 +255,12 @@ $(document).ready(function() {
             ventana.close();
         };
     });
+    
 
     // - ° - ° - ° - ° - ° - ° - ° - ° - ° - ° - ° - ° - ° - ° - ° - ° - ° - ° - ° - ° - ° - ° - ° - ° - ° -
     // - ° - ° - ° - ° - ° - ° - ° - ° - ° - ° - ° - ° - ° - ° - ° - ° - ° - ° - ° - ° - ° - ° - ° - ° - ° -
-
+    
+    
     // CLICK EN IMPRIMIR LIQUIDACION
     $(document).on('click', '.print-liquidacion', function (e) {
         e.preventDefault();
@@ -284,6 +297,7 @@ $(document).ready(function() {
         };
     });
 
+
     // - ° - ° - ° - ° - ° - ° - ° - ° - ° - ° - ° - ° - ° - ° - ° - ° - ° - ° - ° - ° - ° - ° - ° - ° - ° -
     // - ° - ° - ° - ° - ° - ° - ° - ° - ° - ° - ° - ° - ° - ° - ° - ° - ° - ° - ° - ° - ° - ° - ° - ° - ° -
 
@@ -316,8 +330,6 @@ $(document).ready(function() {
         let id = $("#idExp").val();
         window.location.href = ("modules/listado_inhumados/listado.php?id="+id);
     });
-
-
 
 });
 

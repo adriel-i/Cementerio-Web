@@ -9,7 +9,11 @@ $idExpediente = $_GET['idExpediente'];
 $objExp = Expediente::obtenerFechaPorId($idExpediente);
 $fechaExp = $objExp->getFecExp(); 
 
-$listLiq = Liquidacion::obtenerPorIdExpediente($idExpediente, $fechaExp->format('d-m-Y'));
+$fecha_exp_str =  $objExp->getFecExp();
+$fechaExpFormat = (!empty($fecha_exp_str) && $fecha_exp_str !== '0000-00-00')
+? (new DateTime($fecha_exp_str))->format('d/m/Y') : '';
+
+$listLiq = Liquidacion::obtenerPorIdExpediente($idExpediente, $fechaExpFormat);
 
 $rutaDestroy = "../usuarios/session_destroy.php";
 $rutaForm = "../../modules/usuarios/loguear_usuario.php?redir=../../modules/tratamiento_de_inhumados/form_inhumacion.php";
@@ -28,6 +32,7 @@ if (isset($_SESSION['usuario'])) {
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link rel="icon" type="image/png" href="../../images/cementerio-logo.png">
   <title>Liquidacion – Expte – <?php echo($idExpediente);?> </title>
 
 
@@ -56,14 +61,16 @@ if (isset($_SESSION['usuario'])) {
   <script src="../../js/usuarios/functions.js"></script>
   <!-- CSS -->
   <link rel="stylesheet" href="../../css/style.css">
-
   <script src="../../js/generar_comprobante/functions.js" defer></script>
-
 </head>
 <body>
 
   <?php foreach ($listLiq as $liq) :
     $id = $liq->getIdRegistro();
+
+    $fecha_liq_str =  $liq->getprimerv();
+    $fechaLiquidacion = (!empty($fecha_liq_str) && $fecha_liq_str !== '0000-00-00')
+    ? (new DateTime($fecha_liq_str))->format('d/m/Y') : '';
   ?>
   
     <div class="liquidacion-sheet">
@@ -98,7 +105,7 @@ if (isset($_SESSION['usuario'])) {
           <div class="liquidacion-detail">Detalle: <span class="font-800"><span class="detalle<?php echo($id);?>"><?php echo($liq->getObservaciones());?></span></span></div>
           <div class="grid-importe">
             <div class="liquidacion-chip chip-margin-r">
-              Vto: <strong><span class="liquidacion-value"><span class="vto<?php echo($id);?>"><?php echo($liq->getprimerv()->format("d/m/Y"));?></span></span></strong>
+              Vto: <strong><span class="liquidacion-value"><span class="vto<?php echo($id);?>"><?php echo($fechaLiquidacion);?></span></span></strong>
             </div>
             <div class="liquidacion-chip">
               Importe: <strong><span class="liquidacion-value"><span class="importe<?php echo($id);?>"><?php echo($liq->getmonto1v());?></span></span></strong>
@@ -146,7 +153,7 @@ if (isset($_SESSION['usuario'])) {
           <div class="liquidacion-detail">Detalle: <span class="font-800"><span class="detalle<?php echo($id);?>"><?php echo($liq->getObservaciones());?></span></span></div>
           <div class="grid-importe">
             <div class="liquidacion-chip chip-margin-r">
-              Vto: <strong><span class="liquidacion-value"><span class="vto<?php echo($id);?>"><?php echo($liq->getprimerv()->format("d/m/Y"));?></span></span></strong>
+              Vto: <strong><span class="liquidacion-value"><span class="vto<?php echo($id);?>"><?php echo($fechaLiquidacion);?></span></span></strong>
             </div>
             <div class="liquidacion-chip">
               Importe: <strong><span class="liquidacion-value"><span class="importe<?php echo($id);?>"><?php echo($liq->getmonto1v());?></span></span></strong>
@@ -194,7 +201,7 @@ if (isset($_SESSION['usuario'])) {
           <div class="liquidacion-detail">Detalle: <span class="font-800"><span class="detalle<?php echo($id);?>"><?php echo($liq->getObservaciones());?></span></span></div>
           <div class="grid-importe">
             <div class="liquidacion-chip chip-margin-r">
-              Vto: <strong><span class="liquidacion-value"><span class="vto<?php echo($id);?>"><?php echo($liq->getprimerv()->format("d/m/Y"));?></span></span></strong>
+              Vto: <strong><span class="liquidacion-value"><span class="vto<?php echo($id);?>"><?php echo($fechaLiquidacion);?></span></span></strong>
             </div>
             <div class="liquidacion-chip">
               Importe: <strong><span class="liquidacion-value"><span class="importe<?php echo($id);?>"><?php echo($liq->getmonto1v());?></span></span></strong>
@@ -242,7 +249,7 @@ if (isset($_SESSION['usuario'])) {
           <div class="liquidacion-detail">Detalle: <span class="font-800"><span class="detalle<?php echo($id);?>"><?php echo($liq->getObservaciones());?></span></span></div>
           <div class="grid-importe">
             <div class="liquidacion-chip chip-margin-r">
-              Vto: <strong><span class="liquidacion-value"><span class="vto<?php echo($id);?>"><?php echo($liq->getprimerv()->format("d/m/Y"));?></span></span></strong>
+              Vto: <strong><span class="liquidacion-value"><span class="vto<?php echo($id);?>"><?php echo($fechaLiquidacion);?></span></span></strong>
             </div>
             <div class="liquidacion-chip">
               Importe: <strong><span class="liquidacion-value"><span class="importe<?php echo($id);?>"><?php echo($liq->getmonto1v());?></span></span></strong>

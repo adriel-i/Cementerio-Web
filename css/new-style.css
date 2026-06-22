@@ -1,7 +1,8 @@
 /* ============================================================================================================== */
 /* ==================================================== BASE ==================================================== */
 /* ============================================================================================================== */
-/*.stat*/
+/*3
+/* .txtLetra*/
 html, body {
   margin: 0;
   padding: 0;
@@ -14,12 +15,12 @@ html, body {
               radial-gradient(circle at 70% 70%, rgba(255, 255, 255, 0.4), transparent),
               #dfe6e9;
   animation: mistShift 30s ease-in-out infinite alternate;
-  overflow-x: hidden; /* sólo oculta scroll horizontal */
-  overflow-y: auto;   /* permite scroll vertical */
+  overflow-x: hidden; 
+  overflow-y: auto;   
 
-  position: relative; /* Agregado */
+  position: relative; 
   min-height: 100vh;
-  overflow-x: hidden; /* Opcional, por estética */
+  overflow-x: hidden; 
 }
 
 .content {
@@ -36,6 +37,8 @@ html, body {
   gap: 10px;
   width: 90%;
 }
+
+
 
 hr, h4 {
   margin-top: 0;
@@ -82,11 +85,10 @@ h1, h2, h3, h4 {
 }
 
 
-
 /* ============================================================================================================== */
 /* ================================================== FORMULARIOS =============================================== */
 /* ============================================================================================================== */
-
+/*.card-upload*/
 
 
 .form-check-input {
@@ -116,7 +118,7 @@ select.form-select {
 #txtNumero,
 #txtAnio {
   display: inline-block;
-  width: 31.8%;
+  /*width: 31.8%;*/
   text-align: center;
 }
 
@@ -128,6 +130,7 @@ select.form-select {
 #btnGuardar,
 #formulario,
 .cont-nro-exp {
+
   display: inline-block;
 }
 
@@ -137,7 +140,7 @@ select.form-select {
 }
 
 .cont-nro-exp {
-  width: 50%;
+  /*width: 50%;*/
 }
 
 .readonly-style {
@@ -295,10 +298,14 @@ select.form-select {
   margin: 10px;
 
 }
+
+.col-12 { 
+text-align: left; 
+}
+/*.card */
 /* ============================================================================================================== */
 /* ================================================== NAVEGACIÓN ================================================ */
 /* ============================================================================================================== */
-
 
 
 #header,
@@ -310,11 +317,9 @@ select.form-select {
 
 #header {
   margin-bottom: 2%;
+  
 }
 
-.btn-group {
-  /*justify-content: space-between;*/
-}
 
 .btn-group .btn,
 .btn {
@@ -326,7 +331,9 @@ select.form-select {
   padding: 10px 20px;
   background-color: #686466;
   border-color: #686466;
+
 }
+
 
 .btn:hover,
 .btn.active {
@@ -334,17 +341,22 @@ select.form-select {
   border-color: #01A5B4;
 }
 
+
+
 #username {
-  margin-left: auto;
-  margin-right: 0;
+    color: white;
+}
+.d-user {
 }
 
 #btnLogin {
-  margin-right: 25px;
-  margin-left: 0;
-  border: none;
-  transition: transform 0.3s ease, color 0.3s ease;
+    margin-top: -10px;
+    border: none;
+    transition: transform 0.3s ease, color 0.3s ease;
+
+
 }
+
 
 #btnLogin:hover {
   transform: scale(1.2);
@@ -431,23 +443,31 @@ i.tarjeta {
   display: block;
 }
 
+
+/*- - - -  MOD - - - -*/
 .menu {
-  background: #0f2c4d;
-  height: 80px;
-  /*position: relative;*/
+    background: #0f2c4d;
+    height: 80px; 
+    padding: 0 15px; 
+    width: 100%;
+
+
 }
 
 .menu span {
-  color: white;
-  margin-top: 25px;
+    color: white;
+    margin-top: 0; /* Eliminado el margin-top: 25px porque ya usamos align-items-center */
+
 }
 
 
+/*- - - -  MOD - - - -*/
 .img-menu {
-  margin: 15% 0 0 15%; /* Combinado margin-top y margin-left */
-  transition: transform 0.3s ease, color 0.3s ease;
-  width: 100%;
-  height: 70%;
+    padding: 0 0 0 12%;
+    transition: transform 0.3s ease, color 0.3s ease;
+    width: 60px;
+    height: 60px;
+    object-fit: cover;
 }
 
 .img-menu:hover {
@@ -455,11 +475,15 @@ i.tarjeta {
   cursor: pointer;
 }
 
+
+/*- - - -  MOD - - - -*/
 .title-header {
-  margin: 15px 0 0 15px; /* Combinado margin-top y margin-left */
-  font-family: 'DM Serif Display', 'Poppins';
-  color: white;
+    margin: 0 0 0 10px; /* Espaciado entre el logo y el título */
+    font-family: 'DM Serif Display', 'Poppins';
+    color: white;
+    /*font-size: 1.5rem;*/
 }
+
 
 #btnTratamiento { background-image: url("../images/alta-formulario-sm.jpg"); }
 #btnListado { background-image: url("../images/lista-inhumados-sm.jpg"); }
@@ -554,6 +578,7 @@ i.tarjeta {
   box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
 
 }
+
 
 
 
@@ -934,6 +959,46 @@ p.traslado {
 
 
 /* ============================================================================================================== */
+/* ================================================== CORRECCCIONES ================================================= */
+/* ============================================================================================================== */
+
+/* Contenedor principal de las estadísticas */
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr); /* 2 columnas en PC */
+    gap: 30px;
+    width: 90%;
+    max-width: 1000px;
+    margin: 40px auto;
+    justify-items: center;
+}
+
+/* Ajuste de la tarjeta para que sea flexible */
+.card-stat {
+    width: 100% !important; /* Que use el espacio del grid */
+    max-width: 350px;
+    height: auto !important; /* Altura automática para evitar cortes */
+    min-height: 160px;
+    margin: 0 !important; /* Quitamos los márgenes fijos que rompen el móvil */
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+/* Animaciones hover (simplificadas para que no rompan el layout) */
+.card-stat:hover {
+    transform: scale(1.05);
+    box-shadow: 0 8px 20px rgba(0, 255, 255, 0.3);
+}
+
+/* Aseguramos que el botón siempre esté por encima de cualquier animación de fondo */
+#btnBuscarExp {
+    position: relative !important;
+    z-index: 999 !important;
+    cursor: pointer;
+}
+
+/* ============================================================================================================== */
 /* ================================================== IMPRESION ================================================= */
 /* ============================================================================================================== */
 
@@ -963,14 +1028,78 @@ p.traslado {
 
 
 
-/* Media queries para pantallas pequeñas */
+
+/* ============================================================================================================== */
+/* =============================================== MEDIA QUERIES (Ajustadas) ==================================== */
+/* ============================================================================================================== */
+
 @media (max-width: 768px) {
-  
+
+    .modal-dialog {
+        width: 60%;
+      }
+
+    .form-small {
+      width: 90%;
+      margin-top: 20px;
+    }
+    .stats-grid {
+        grid-template-columns: 1fr; /* 1 sola columna en móvil */
+        gap: 20px;
+    }
+
+    .card-stat {
+        max-width: 90%; /* Casi todo el ancho de la pantalla */
+    }
+
+    /* Aseguramos que el contenedor no bloquee clics */
+    .btn {
+        pointer-events: auto !important;
+        touch-action: auto !important;
+    }
+
+   .cont-nro-exp {
+        pointer-events: auto !important;
+    }
+    
+    /* Evita que los <li> del fondo capturen clics accidentalmente */
+    .background, .background li {
+        pointer-events: none !important;
+    }
 }
 
 @media (max-width: 480px) {
 
+    .modal-dialog {
+        width: 60%;
+      }
+    #username {
+        display: none !important;
+    }
+    .form-small {
+      width: 90%;
+      margin-top: 20px;
+    }
+    .stats-grid {
+        grid-template-columns: 1fr; /* 1 sola columna en móvil */
+        gap: 20px;
+    }
+
+    .card-stat {
+        max-width: 90%; /* Casi todo el ancho de la pantalla */
+    }
+
+    /* Aseguramos que el contenedor no bloquee clics */
+    .btn {
+        pointer-events: auto !important;
+        touch-action: auto !important;
+    }
+    .cont-nro-exp {
+        pointer-events: auto !important;
+    }
+    
+    /* Evita que los <li> del fondo capturen clics accidentalmente */
+    .background, .background li {
+        pointer-events: none !important;
+    }
 }
-
-
-

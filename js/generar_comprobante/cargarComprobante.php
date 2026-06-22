@@ -31,14 +31,23 @@ if ($expediente[0] !== NULL) {
             "Telefono" => $exp->Contribuyente->getTelefono()
         ];
 
+
+        $fecha_fall_str =  $exp->getFecExp();
+        $fechaFallFormat = (!empty($fecha_fall_str) && $fecha_fall_str !== '0000-00-00')
+        ? (new DateTime($fecha_fall_str))->format('d/m/Y') : '';
+
+        $fecha_exp_str =  $exp->getFecExp();
+        $fechaExpFormat = (!empty($fecha_exp_str) && $fecha_exp_str !== '0000-00-00')
+        ? (new DateTime($fecha_exp_str))->format('d/m/Y') : '';
+
         $respuesta["Expediente"][] = [
             "IdExpForm" => $exp->getIdExpForm(),
-            "FecFallecido" => $exp->getFecFallecido()->format('d/m/Y'),
+            "FecFallecido" => $fechaFallFormat,
             "Letra" => $exp->getLetra(),
             "Numero" => $exp->getNumero(),
             "Anio" => $exp->getAnio(),
             "Expediente" => $exp->getExpediente(),
-            "FechaExpediente" => $exp->getFecExp()->format('d/m/Y'),
+            "FechaExpediente" => $fechaExpFormat,
             "IdExpFormAnterior" => $exp->getIdExpFormAnterior()
         ];
 

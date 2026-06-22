@@ -58,27 +58,34 @@ if (isset($_SESSION['usuario'])) {
 	<link rel="stylesheet" href="../../css/new-style.css">
 </head>
 <body>
-	<div class="btn-group menu">
-		<a href="../../index.php" class="">
-			<img class="img-menu" src="../../images/cementerio-logo.png" alt="Cementerio">
-		</a>
-		<h2 class="title-header">Cementerio Digital</h2>
-
-		<span id="username" name="username" class="">
-			<?php 
-				if (isset($_SESSION['usuario'])) {
-					echo ($usuario->getNombre());
-				}
-			?>
-		</span>
-		
-		<button type="button" class="btnImg" data-bs-toggle="modal" id="btnLogin" data-bs-target="#staticBackdrop"> 
-			<i class="bi bi-person-circle"></i>
-		</button>
-
-		<!-- VENTANA MODAL LOGIN -->
-		<?php require_once "../../login.php"?>
 	
-	</div>		
+
+
+
+	<div class="menu d-flex justify-content-between align-items-center">
+    
+	    <div class="d-flex align-items-center flex-grow-1">
+	        <a href="../../index.php" class="d-flex align-items-center">
+	            <img class="img-menu" src="../../images/cementerio-logo.png" alt="Cementerio">
+	        </a>
+	        <h2 class="title-header mb-0">Cementerio Digital</h2>
+	    </div>
+
+	    <?php if (isset($_SESSION['usuario'])) { ?>
+	        <div class="d-flex align-items-center">
+	            <span id="username" class="d-none d-sm-block text-white me-2" name="username">
+	                <?php echo ($usuario->getNombre());	?>
+	            </span>
+	            <button type="button" class="btnImg" data-bs-toggle="modal" id="btnLogin" data-bs-target="#staticBackdrop">
+	                <i class="bi bi-person-circle"></i>
+	            </button>
+	        </div>
+	    <?php } ?>
+
+	    <?php require_once "login.php"?>
+	</div>
+
+
+
 </body>
 </html>

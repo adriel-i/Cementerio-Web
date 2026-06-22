@@ -1,4 +1,4 @@
-// print-liquidacion
+// numDniInh
 $(document).ready(function() {
             // window.opener.postMessage('readyToPrint', '*');
     const urlParams = new URLSearchParams(window.location.search);

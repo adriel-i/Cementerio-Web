@@ -6,6 +6,8 @@
 	<meta http-equiv="X-UA-Compatible" content="IE=edge">
 	<title>Login</title>
 	<link rel="stylesheet" href="">
+	<link rel="icon" type="image/png" href="images/cementerio-logo.png">
+	
 </head>
 <body>
 	
@@ -22,18 +24,8 @@
 		      			<?php if (isset($_SESSION["usuario"])) : ?>
 
 							<i class="bi bi-person-badge tarjeta"></i>
-							<span><?php echo($usuario->getNombre());?></span>
-							
-						<?php else : ?>
-								
-						<!-- 	<label for="user" class="form-label">Usuario</label>
-							<input required type="text" class="onlyNum form-control" id="user" name="user">
-							<span id="msjUser" class="block" name="<?php// echo($rutaUser);?>"></span>
+							<h3><?php echo($usuario->getNombre());?></h3>
 
-							<label for="password" class="form-label">Contraseña</label>
-							<input required type="password" class="form-control" id="password" name="password">
-							<span id="msjPassword" class="block" name="<?php// echo($rutaPsw);?>"></span>
- -->
 						<?php endif; ?>
 		      			
 		    		</div>
@@ -43,15 +35,7 @@
 							<a href="<?php echo($rutaDestroy);?>" class="btn btn-secondary rounded-btn red">
 	      						Cerrar Sesion
 	      					</a>
-						<?php else :  ?>
-	
-						<!-- 	<button type="button" class="btn btn-secondary rounded-btn red" data-bs-dismiss="modal" id="cancelar">
-	      						Cancelar
-	      					</button>
-
-	      					<button type="submit" class="btn btn-secondary rounded-btn" id="ingresar">
-								Ingresar
-							</button> -->
+		
 						<?php endif; ?>
 			      	</div>
 		    	</div>

@@ -1,4 +1,4 @@
-// abrirPopup
+// .numDniInh
 
 $(document).ready(function() {
 
@@ -366,7 +366,7 @@ function mostrarCargaContInh() {
     Swal.fire({
         html: `
             <div class="item" id="main" style="text-align: left;  font-size: 14px;">
-                <form class="row g-2" id="formContribu" method="POST" action="../contribuyente/procesar_carga.php?proceso=INH">
+                <form class="row g-2" id="formContribu" method="POST" onsubmit="return false;" action="../contribuyente/procesar_carga.php?proceso=INH">
                     <hr>
                     <div class="mb-0 translucido">
                         <label for="numCuitInh" class="form-label">CUIT</label>
@@ -381,7 +381,8 @@ function mostrarCargaContInh() {
 
                     <div class="mb-0 translucido">
                         <label for="txtFechaNacINH" class="form-label fecha">Fecha Nacimiento</label>
-                        <input  type="text" style="font-size: 14px;" class="form-control fecha" id="txtFechaNacINH" name="txtFechaNacINH" placeholder="DD/MM/AAAA" required>
+                        <input  type="text" style="font-size: 14px;" class="form-control fecha" id="txtFechaNacINH" name="txtFechaNacINH" onblur="validarFecha(this.value)" placeholder="DD/MM/AAAA" required>
+                        <span class="errorFecha" hidden style="color:red"></span>
                     </div>
 
                     <div class="mb-0 translucido">
@@ -402,16 +403,16 @@ function mostrarCargaContInh() {
                     </div>
 
                     <div class="col-12 no-print margin-bottom">
-                        <button type="submit" class="btn btn-primary rounded-btn" id="btnGuardar">
+                        <button type="submit" class="btn btn-primary rounded-btn" id="btnGuardar" hidden>
                             Guardar
                         </button>
                     </div>
                 </form>
             </div>
         `,
-        showCloseButton: false,
+        showCloseButton: true,
         focusConfirm: false,
-        showConfirmButton: false,
+        showConfirmButton: true,
         confirmButtonText: "Guardar",
         customClass: {
             confirmButton: 'btn rounded-btn btn-primary',
@@ -444,8 +445,8 @@ function mostrarCargaContInh() {
                 deshabilitarBoton("#btnGuardar", false);
 
                 // VOLVER A CARGAR DATOS DE INHUMADO
-                carInh($("#numDniRes").val());
-                styleText("", "#numDniRes", true);
+                carInh($("#numDniInh").val());
+                styleText("", "#numDniInh", true);
             })
             // -> Proceso con error
             .fail(function(jqXHR, textStatus, errorThrown) {
@@ -454,6 +455,42 @@ function mostrarCargaContInh() {
         }
     });
 }
+
+
+
+// - ° - ° - ° - ° - ° - ° - ° - ° - ° - ° - ° - ° - ° - ° - ° - ° - ° - ° - ° - ° - ° - ° - ° - ° - ° -
+
+// -> VALIDAR FECHA
+function validarFecha(fecha) {
+    let fechaSpl = fecha.split('/');
+    let dia = fechaSpl[0];
+    let mes = fechaSpl[1];
+    let anio = fechaSpl[2];
+
+    const fechaActual = new Date();
+    const anioActual = fechaActual.getFullYear();
+
+    if (dia < 1 | dia > 31) {
+        $(".errorFecha").html('el día no es válido');
+        $(".errorFecha").prop('hidden', false);
+    }
+    else if (mes < 1 | mes > 12) {
+        $(".errorFecha").html('el mes no es válido');
+        $(".errorFecha").prop('hidden', false);
+    }
+    else if (anio > anioActual) {
+        $(".errorFecha").html('el año no es válido');
+        $(".errorFecha").prop('hidden', false);
+    }
+    else {
+        $(".errorFecha").html('');
+        $(".errorFecha").prop('hidden', true);
+    }
+}
+
+
+
+
 
 // - ° - ° - ° - ° - ° - ° - ° - ° - ° - ° - ° - ° - ° - ° - ° - ° - ° - ° - ° - ° - ° - ° - ° - ° - ° -
 
@@ -479,6 +516,7 @@ function mostrarCargaCont() {
                     <div class="col-md-6">
                         <label for="txtFechaNacRes" class="form-label fecha">Fecha Nacimiento</label>
                         <input  type="text" style="font-size: 14px;" class="form-control fecha" id="txtFechaNacRes" name="txtFechaNacRes" placeholder="DD/MM/AAAA" required>
+                        <span class="errorFecha" style="color: red;" hidden></span>
                     </div>
 
                    <div class="col-md-6">

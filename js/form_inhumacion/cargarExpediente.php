@@ -45,10 +45,14 @@ if ($expediente[0] !== NULL) {
         ];
 
         // EXPEDIENTE
+        $fecha_string =  $exp->getFecFallecido();
+        $fecha_formateada = (!empty($fecha_string) && $fecha_string !== '0000-00-00')
+        ? (new DateTime($fecha_string))->format('d/m/Y') : '';
+        
         $respuesta["Expediente"][] = [
             "IdExpForm" => $exp->getIdExpForm(),
             "IdExpFormAnterior" => $exp->getIdExpFormAnterior(),
-            "FecFallecido" => $exp->getFecFallecido()->format('d/m/Y'),
+            "FecFallecido" => $fecha_formateada,
             "Confirmado" => $exp->getConfirmado()
         ];
 
